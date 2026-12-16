@@ -118,7 +118,7 @@
         <p class="sub">NSW 榜按 HSC 成功率收录全州前 100 所学校。</p>
         <button type="button" class="pill" id="intro-toggle" aria-expanded="false">说明 ▾</button>
         <div id="intro" hidden>
-        <p class="sub2">ATAR 中位数与 HSC 平均分的区别：ATAR 中位数是该校学生 ATAR 的中间值，一半学生高于它、一半低于它；HSC 平均分是各科 HSC 平均分的平均值，满分 100 分，不是 ATAR。</p>
+        <p class="sub2">ATAR 中位数是该校学生 ATAR 的中间值，一半学生高于它、一半低于它。</p>
         <p class="sub2">更新节奏：每年高考成绩公布后更新一次。2026 年成绩已于 12 月 16 日公布，本页已更新 2026 年排名（排名、高分人数、参考人数、成功率）；ATAR 中位数、99.95 人数等数据尚未公布，显示「—」。本页为静态快照，需重新发布更新。</p>
         </div>
         <p class="sub2" id="snapshot-line"></p>
@@ -148,10 +148,8 @@
             <option value="pct95plus">95+ 比例</option>
             <option value="pct90plus">90+ 比例</option>
             <option value="medianAtar">ATAR 中位数</option>
-            <option value="hscAverage">HSC 平均分</option>
             <option value="topAtar">最高 ATAR</option>
             <option value="allRound">All-Round</option>
-            <option value="fic">单科状元合计</option>
             <option value="students">考生人数</option>
             <option value="name">学校名称</option>
           </select>
@@ -166,7 +164,6 @@
       <footer>
         <p>学校官网数据说明：不少学校会在官网发布自家的成绩简报（如 Academic Highlights / HSC Results 文件），里面有汇总榜单没有的数字——该校 ATAR 中位数、90+ / 95+ / 99+ / 80+ 比例、Distinguished Achievers 学生人数、All-Round Achievers 人数和全校最高 ATAR。本表逐校查阅官网简报补录这些数据，每条都附该校官网文件的来源链接（主表校名下与详情页「官网来源」列），以学校官网公布为准；学校没有在官网公布的，就不补录、显示「—」。例如 Meriden School 2025 年：154 名学生为 Distinguished Achievers，29 名学生为 All-Round Achievers，ATAR 90+ 53%、95+ 35%、99+ 10%、80+ 80%，中位 ATAR 91.25，最高 ATAR 99.95。</p>
         <p>2026 年数据：来自 <a href="https://www.smh.com.au/national/nsw/how-your-school-ranked-in-the-2026-hsc-20261216-p61ml9.html" target="_blank" rel="noreferrer">SMH 2026 HSC 学校排名表</a>（表源 NSW Education Standards Authority），只取排名、高分人数、参考人数、成功率四项；Conservatorium High School、Lindfield Learning Village、Marist College Penshurst 三所学校在该表中未能核实，2026 年显示「—」。2026 年 ATAR 中位数、99.95 人数等数据尚未公布，显示「—」。</p>
-        <p>单科状元：各校学生在 NESA 单科状元（First in Course）名单中获奖的次数，2021–2026 年六年合计 378 个（2021 年 70、2022 年 59、2023 年 58、2024 年 61、2025 年 70、2026 年 60）；按授课学校统计，在 Secondary College of Languages、NSW School of Languages、校外导师（Outside Tutor）等校外机构修读的课程不计入本校。来源：<a href="https://www.nsw.gov.au/education-and-training/nesa/awards-and-events/hsc-merit-lists/first-course" target="_blank" rel="noreferrer">NESA First in Course 名单</a>（各年 CSV）。</p>
         <p>数据来源：<a href="https://bettereducation.com.au/Results/Hsc.aspx" target="_blank" rel="noreferrer">Better Education HSC 排名</a> · <a href="https://bettereducation.com.au/results/HSC_ATAR.aspx?yr=2025" target="_blank" rel="noreferrer">Better Education ATAR 汇总</a> · <a href="https://www.matrix.edu.au/beginners-guide-to-hsc-high-school-rankings/" target="_blank" rel="noreferrer">Matrix Education 排名指南</a> · <a href="https://www.apextuitionaustralia.com/our-blog/2025-hsc-school-rankings-which-schools-performed-the-best-academically" target="_blank" rel="noreferrer">Apex Tuition 2025 排名</a> · <a href="https://kisacademics.com/blog/hsc-atar-results-2024-nsws-top-performing-schools/" target="_blank" rel="noreferrer">KIS Academics 2024 分析</a> · <a href="https://www.hscninja.com/honour/roll/school/north-sydney-boys-high-school/year/2025?tab=courses" target="_blank" rel="noreferrer">HSCninja 各校各科平均分（SPaRO 年报数据）</a> · <a href="https://www.meriden.nsw.edu.au/wp-content/uploads/2026/01/Meriden-Academic-Highlights-2025-DIGITAL.pdf" target="_blank" rel="noreferrer">Meriden School 官网 Academic Highlights 2025（各校官网简报示例，其余学校的来源链接见各校行内与详情页）</a></p>
       </footer>
     </main>
@@ -181,14 +178,13 @@
       {k:'catholic',label:'Catholic'},{k:'independent',label:'Independent'}
     ];
     var SECTOR_LABEL = {government:'Government 公立',selective:'Selective 精英',catholic:'Catholic 天主教',independent:'Independent 独立'};
-    var SORT_DEFAULT = {rank:'asc',successRate:'desc',count9995:'desc',pct99plus:'desc',pct95plus:'desc',pct90plus:'desc',medianAtar:'desc',hscAverage:'desc',topAtar:'desc',allRound:'desc',fic:'desc',students:'desc',name:'asc'};
+    var SORT_DEFAULT = {rank:'asc',successRate:'desc',count9995:'desc',pct99plus:'desc',pct95plus:'desc',pct90plus:'desc',medianAtar:'desc',topAtar:'desc',allRound:'desc',students:'desc',name:'asc'};
     var state = {year:2026, mode:'da', search:'', sector:'all', sortKey:'rank', sortDir:'asc'};
 
     function rowsFor(year){ return DATA[String(year)] || []; }
     function pct(v){ if(v==null) return '—'; return (Number.isInteger(v)? v.toFixed(0): v.toFixed(1))+'%'; }
     function num(v){ return v==null? '—': String(v); }
     function med(v){ return v==null? '—': v.toFixed(2); }
-    function avgf(v){ return v==null? '—': v.toFixed(1); }
     function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
     function computeDisplay(year, mode){
@@ -225,10 +221,8 @@
       if(key==='pct95plus') return r.p95;
       if(key==='pct90plus') return r.p90;
       if(key==='medianAtar') return r.med;
-      if(key==='hscAverage') return r.avg;
       if(key==='topAtar') return r.top;
       if(key==='allRound') return r.all;
-      if(key==='fic') return FIC[r.n]?FIC[r.n].t:null;
       if(key==='students') return r.stu;
       return null;
     }
@@ -280,8 +274,8 @@
       var host = document.getElementById('results');
       if(rows.length===0){ host.innerHTML=''; return; }
 
-      var midHead = '<th class="num"><button type="button" data-sort="medianAtar">ATAR 中位数</button></th><th class="num"><button type="button" data-sort="hscAverage">HSC 平均分</button></th><th class="num"><button type="button" data-sort="successRate">成功率</button></th><th class="num">DA 数</th><th class="num">考试总科次</th>';
-      var midCells = function(r){ return '<td class="num strong-accent">'+med(r.med)+'</td><td class="num">'+avgf(r.avg)+'</td><td class="num" style="font-weight:500">'+pct(r.sr)+'</td><td class="num">'+num(r.da)+'</td><td class="num">'+num(r.ex)+'</td>'; };
+      var midHead = '<th class="num"><button type="button" data-sort="medianAtar">ATAR 中位数</button></th><th class="num"><button type="button" data-sort="successRate">成功率</button></th><th class="num">DA 数</th><th class="num">考试总科次</th>';
+      var midCells = function(r){ return '<td class="num strong-accent">'+med(r.med)+'</td><td class="num" style="font-weight:500">'+pct(r.sr)+'</td><td class="num">'+num(r.da)+'</td><td class="num">'+num(r.ex)+'</td>'; };
       var thead = '<thead><tr>'
         + '<th><button type="button" data-sort="rank">'+rankLabel()+(state.sortKey==='rank'?(state.sortDir==='asc'?' ↑':' ↓'):'')+'</button></th>'
         + '<th><button type="button" data-sort="name">学校'+(state.sortKey==='name'?(state.sortDir==='asc'?' ↑':' ↓'):'')+'</button></th>'
@@ -292,7 +286,6 @@
         + '<th class="num"><button type="button" data-sort="pct90plus">90+ 比例</button></th>'
         + '<th class="num"><button type="button" data-sort="topAtar">最高 ATAR</button></th>'
         + '<th class="num"><button type="button" data-sort="allRound">All-Round</button></th>'
-        + '<th class="num"><button type="button" data-sort="fic">单科状元 2021–2026 合计</button></th>'
         + '</tr></thead>';
       var tbody = '<tbody class="tnum">';
       rows.forEach(function(r, i){
@@ -311,7 +304,6 @@
           + '<td class="num">'+pct(r.p90)+'</td>'
           + '<td class="num">'+(r.top!=null? '<span class="c95badge">'+r.top.toFixed(2)+'</span>': '—')+'</td>'
           + '<td class="num">'+num(r.all)+'</td>'
-          + '<td class="num">'+num(FIC[r.n]?FIC[r.n].t:null)+'</td>'
           + '</tr>';
       });
       tbody += '</tbody>';
@@ -326,7 +318,6 @@
         if(state.mode==='median') metaLine += ' · ATAR 中位数 <b style="color:var(--accent)">'+med(r.med)+'</b> · 成功率 '+pct(r.sr)+' · DA '+num(r.da);
         else metaLine += ' · 成功率 '+pct(r.sr)+' · DA '+num(r.da)+' / 考试 '+num(r.ex)+' 科次';
         if(state.mode!=='da' && r.rk!=null) metaLine += ' · DA 排名第 '+r.rk+' 名';
-        metaLine += ' · 单科状元 '+num(FIC[r.n]?FIC[r.n].t:null);
         var firstCell = state.mode==='median'
           ? '<span><span class="lab">ATAR 中位数</span><span class="val" style="color:var(--accent)">'+med(r.med)+'</span></span>'
           : '<span><span class="lab">成功率</span><span class="val">'+pct(r.sr)+'</span></span><span><span class="lab">99.95 人数</span><span class="val" style="color:var(--gold)">'+num(r.c95)+'</span></span>';
@@ -387,8 +378,8 @@
       var rowsHtml = '';
       years.forEach(function(y){
         var r = rowsFor(y).filter(function(x){return x.n===name;})[0];
-        if(!r){ rowsHtml += '<tr><td>'+y+'</td><td colspan="15" style="text-align:left;color:var(--dim)">未收录</td></tr>'; return; }
-        rowsHtml += '<tr><td>'+y+'</td><td>'+(r.rk==null?'—':r.rk)+'</td><td>'+num(r.da)+'</td><td>'+num(r.das)+'</td><td>'+num(r.ex)+'</td><td>'+pct(r.sr)+'</td><td>'+num(r.c95)+'</td><td>'+pct(r.p99)+'</td><td>'+pct(r.p95)+'</td><td>'+pct(r.p90)+'</td><td>'+med(r.med)+'</td><td>'+avgf(r.avg)+'</td><td>'+med(r.top)+'</td><td>'+num(r.all)+'</td><td>'+num(FIC[name]?FIC[name].y[y]:null)+'</td><td>'+(r.src?'<a href="'+esc(r.src)+'" target="_blank" rel="noreferrer" style="color:var(--accent);white-space:nowrap">官网简报 ↗</a>':'—')+'</td></tr>';
+        if(!r){ rowsHtml += '<tr><td>'+y+'</td><td colspan="13" style="text-align:left;color:var(--dim)">未收录</td></tr>'; return; }
+        rowsHtml += '<tr><td>'+y+'</td><td>'+(r.rk==null?'—':r.rk)+'</td><td>'+num(r.da)+'</td><td>'+num(r.das)+'</td><td>'+num(r.ex)+'</td><td>'+pct(r.sr)+'</td><td>'+num(r.c95)+'</td><td>'+pct(r.p99)+'</td><td>'+pct(r.p95)+'</td><td>'+pct(r.p90)+'</td><td>'+med(r.med)+'</td><td>'+med(r.top)+'</td><td>'+num(r.all)+'</td><td>'+(r.src?'<a href="'+esc(r.src)+'" target="_blank" rel="noreferrer" style="color:var(--accent);white-space:nowrap">官网简报 ↗</a>':'—')+'</td></tr>';
       });
       // success-rate trend chart
       var pts = [];
@@ -413,8 +404,8 @@
         + '<h2>'+esc(name)+'</h2>'
         + '<p class="meta">'+esc(SECTOR_LABEL[cur.sec]||cur.sec)+(cur.sub? ' · '+esc(cur.sub):'')+(cur.pc? ' NSW '+esc(cur.pc):'')+'</p>'
         + chart
-        + '<div class="hscroll"><table class="htable"><thead><tr><th>年份</th><th>排名</th><th>DA 数</th><th>DA 学生数</th><th>考试科次</th><th>成功率</th><th>99.95 人数</th><th>99+ 比例</th><th>95+ 比例</th><th>90+ 比例</th><th>ATAR 中位数</th><th>HSC 平均分</th><th>最高 ATAR</th><th>All-Round 人数</th><th>单科状元</th><th>官网来源</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
-        + '<p class="note">「—」表示该校该年未公开此项数据。ATAR 各项比例与 ATAR 中位数为学校自行公布的统计（经 Better Education 汇总），并非所有学校都会公开；99.95 人数来自公开汇编名单。「DA 学生数」是该校当年登上 Distinguished Achievers 名单的学生人数（一名学生有多门 Band 6 也只算一人），与按成绩科次计的「DA 数」不同；「All-Round 人数」是 10 个以上单元取得 Band 6/E4、登上 All-Round Achievers 名单的学生人数；「最高 ATAR」是该校当年学生的最高 ATAR。这三项与「官网来源」一列均来自学校官网公布的成绩简报（如 Academic Highlights），有链接的年份即以该校官网文件为准。成功率 / DA 数为 NSW HSC 口径。单科状元：该校学生在 NESA 单科状元（First in Course）名单中获奖的次数；按授课学校统计，在校外语言学校等机构修读的课程不计入本校（来源：NESA 各年 First in Course 名单）。</p>'
+        + '<div class="hscroll"><table class="htable"><thead><tr><th>年份</th><th>排名</th><th>DA 数</th><th>DA 学生数</th><th>考试科次</th><th>成功率</th><th>99.95 人数</th><th>99+ 比例</th><th>95+ 比例</th><th>90+ 比例</th><th>ATAR 中位数</th><th>最高 ATAR</th><th>All-Round 人数</th><th>官网来源</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
+        + '<p class="note">「—」表示该校该年未公开此项数据。ATAR 各项比例与 ATAR 中位数为学校自行公布的统计（经 Better Education 汇总），并非所有学校都会公开；99.95 人数来自公开汇编名单。「DA 学生数」是该校当年登上 Distinguished Achievers 名单的学生人数（一名学生有多门 Band 6 也只算一人），与按成绩科次计的「DA 数」不同；「All-Round 人数」是 10 个以上单元取得 Band 6/E4、登上 All-Round Achievers 名单的学生人数；「最高 ATAR」是该校当年学生的最高 ATAR。这三项与「官网来源」一列均来自学校官网公布的成绩简报（如 Academic Highlights），有链接的年份即以该校官网文件为准。成功率 / DA 数为 NSW HSC 口径。</p>'
         + '</div></div>';
       document.getElementById('modal-close').addEventListener('click', closeDetail);
       document.getElementById('modal-back').addEventListener('click', function(e){ if(e.target===this) closeDetail(); });
