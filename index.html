@@ -143,11 +143,11 @@
           <select id="sortkey" aria-label="排序方式">
             <option value="rank">排名</option>
             <option value="successRate">成功率</option>
+            <option value="medianAtar">ATAR 中位数</option>
             <option value="count9995">99.95 人数</option>
             <option value="pct99plus">99+ 比例</option>
             <option value="pct95plus">95+ 比例</option>
             <option value="pct90plus">90+ 比例</option>
-            <option value="medianAtar">ATAR 中位数</option>
             <option value="topAtar">最高 ATAR</option>
             <option value="allRound">All-Round</option>
             <option value="students">考生人数</option>
@@ -274,8 +274,8 @@
       var host = document.getElementById('results');
       if(rows.length===0){ host.innerHTML=''; return; }
 
-      var midHead = '<th class="num"><button type="button" data-sort="medianAtar">ATAR 中位数</button></th><th class="num"><button type="button" data-sort="successRate">成功率</button></th><th class="num">DA 数</th><th class="num">考试总科次</th>';
-      var midCells = function(r){ return '<td class="num strong-accent">'+med(r.med)+'</td><td class="num" style="font-weight:500">'+pct(r.sr)+'</td><td class="num">'+num(r.da)+'</td><td class="num">'+num(r.ex)+'</td>'; };
+      var midHead = '<th class="num"><button type="button" data-sort="successRate">成功率</button></th><th class="num"><button type="button" data-sort="medianAtar">ATAR 中位数</button></th><th class="num">DA 数</th><th class="num">考试总科次</th>';
+      var midCells = function(r){ return '<td class="num" style="font-weight:500">'+pct(r.sr)+'</td><td class="num strong-accent">'+med(r.med)+'</td><td class="num">'+num(r.da)+'</td><td class="num">'+num(r.ex)+'</td>'; };
       var thead = '<thead><tr>'
         + '<th><button type="button" data-sort="rank">'+rankLabel()+(state.sortKey==='rank'?(state.sortDir==='asc'?' ↑':' ↓'):'')+'</button></th>'
         + '<th><button type="button" data-sort="name">学校'+(state.sortKey==='name'?(state.sortDir==='asc'?' ↑':' ↓'):'')+'</button></th>'
@@ -315,11 +315,11 @@
       rows.forEach(function(r, i){
         var dr = dmap[r.n];
         var metaLine = esc(SECTOR_LABEL[r.sec]||r.sec)+(r.sub? ' · '+esc(r.sub):'');
-        if(state.mode==='median') metaLine += ' · ATAR 中位数 <b style="color:var(--accent)">'+med(r.med)+'</b> · 成功率 '+pct(r.sr)+' · DA '+num(r.da);
+        if(state.mode==='median') metaLine += ' · 成功率 '+pct(r.sr)+' · ATAR 中位数 <b style="color:var(--accent)">'+med(r.med)+'</b> · DA '+num(r.da);
         else metaLine += ' · 成功率 '+pct(r.sr)+' · DA '+num(r.da)+' / 考试 '+num(r.ex)+' 科次';
         if(state.mode!=='da' && r.rk!=null) metaLine += ' · DA 排名第 '+r.rk+' 名';
         var firstCell = state.mode==='median'
-          ? '<span><span class="lab">ATAR 中位数</span><span class="val" style="color:var(--accent)">'+med(r.med)+'</span></span>'
+          ? '<span><span class="lab">成功率</span><span class="val">'+pct(r.sr)+'</span></span><span><span class="lab">ATAR 中位数</span><span class="val" style="color:var(--accent)">'+med(r.med)+'</span></span>'
           : '<span><span class="lab">成功率</span><span class="val">'+pct(r.sr)+'</span></span><span><span class="lab">99.95 人数</span><span class="val" style="color:var(--gold)">'+num(r.c95)+'</span></span>';
         var grid = '<span class="cardgrid g5">'+firstCell
           + '<span><span class="lab">99+ 比例</span><span class="val">'+pct(r.p99)+'</span></span>'
@@ -379,7 +379,7 @@
       years.forEach(function(y){
         var r = rowsFor(y).filter(function(x){return x.n===name;})[0];
         if(!r){ rowsHtml += '<tr><td>'+y+'</td><td colspan="13" style="text-align:left;color:var(--dim)">未收录</td></tr>'; return; }
-        rowsHtml += '<tr><td>'+y+'</td><td>'+(r.rk==null?'—':r.rk)+'</td><td>'+num(r.da)+'</td><td>'+num(r.das)+'</td><td>'+num(r.ex)+'</td><td>'+pct(r.sr)+'</td><td>'+num(r.c95)+'</td><td>'+pct(r.p99)+'</td><td>'+pct(r.p95)+'</td><td>'+pct(r.p90)+'</td><td>'+med(r.med)+'</td><td>'+med(r.top)+'</td><td>'+num(r.all)+'</td><td>'+(r.src?'<a href="'+esc(r.src)+'" target="_blank" rel="noreferrer" style="color:var(--accent);white-space:nowrap">官网简报 ↗</a>':'—')+'</td></tr>';
+        rowsHtml += '<tr><td>'+y+'</td><td>'+(r.rk==null?'—':r.rk)+'</td><td>'+pct(r.sr)+'</td><td>'+med(r.med)+'</td><td>'+num(r.da)+'</td><td>'+num(r.das)+'</td><td>'+num(r.ex)+'</td><td>'+num(r.c95)+'</td><td>'+pct(r.p99)+'</td><td>'+pct(r.p95)+'</td><td>'+pct(r.p90)+'</td><td>'+med(r.top)+'</td><td>'+num(r.all)+'</td><td>'+(r.src?'<a href="'+esc(r.src)+'" target="_blank" rel="noreferrer" style="color:var(--accent);white-space:nowrap">官网简报 ↗</a>':'—')+'</td></tr>';
       });
       // success-rate trend chart
       var pts = [];
@@ -404,7 +404,7 @@
         + '<h2>'+esc(name)+'</h2>'
         + '<p class="meta">'+esc(SECTOR_LABEL[cur.sec]||cur.sec)+(cur.sub? ' · '+esc(cur.sub):'')+(cur.pc? ' NSW '+esc(cur.pc):'')+'</p>'
         + chart
-        + '<div class="hscroll"><table class="htable"><thead><tr><th>年份</th><th>排名</th><th>DA 数</th><th>DA 学生数</th><th>考试科次</th><th>成功率</th><th>99.95 人数</th><th>99+ 比例</th><th>95+ 比例</th><th>90+ 比例</th><th>ATAR 中位数</th><th>最高 ATAR</th><th>All-Round 人数</th><th>官网来源</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
+        + '<div class="hscroll"><table class="htable"><thead><tr><th>年份</th><th>排名</th><th>成功率</th><th>ATAR 中位数</th><th>DA 数</th><th>DA 学生数</th><th>考试科次</th><th>99.95 人数</th><th>99+ 比例</th><th>95+ 比例</th><th>90+ 比例</th><th>最高 ATAR</th><th>All-Round 人数</th><th>官网来源</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
         + '<p class="note">「—」表示该校该年未公开此项数据。ATAR 各项比例与 ATAR 中位数为学校自行公布的统计（经 Better Education 汇总），并非所有学校都会公开；99.95 人数来自公开汇编名单。「DA 学生数」是该校当年登上 Distinguished Achievers 名单的学生人数（一名学生有多门 Band 6 也只算一人），与按成绩科次计的「DA 数」不同；「All-Round 人数」是 10 个以上单元取得 Band 6/E4、登上 All-Round Achievers 名单的学生人数；「最高 ATAR」是该校当年学生的最高 ATAR。这三项与「官网来源」一列均来自学校官网公布的成绩简报（如 Academic Highlights），有链接的年份即以该校官网文件为准。成功率 / DA 数为 NSW HSC 口径。</p>'
         + '</div></div>';
       document.getElementById('modal-close').addEventListener('click', closeDetail);
