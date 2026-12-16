@@ -58,15 +58,16 @@
       .topscroll::-webkit-scrollbar-thumb{background:var(--accent);border-radius:999px}
       .topscroll::-webkit-scrollbar-track{background:var(--border);border-radius:999px}
       .topscroll-inner{height:1px}
-      table{width:100%;border-collapse:collapse;font-size:.875rem;min-width:94rem}
+      table{width:100%;border-collapse:collapse;font-size:.875rem;table-layout:fixed}
       thead tr{border-bottom:2px solid var(--text);text-align:left}
-      th{padding:.625rem .75rem;white-space:nowrap;font-weight:600}
+      th{padding:.625rem .75rem;font-weight:600}
       th.num,td.num{text-align:right}
       th button{background:none;border:none;padding:0;font-weight:600;min-height:0;color:var(--text)}
       tbody tr{border-bottom:1px solid var(--border);cursor:pointer}
       tbody tr:last-child{border-bottom:none}
       tbody tr:hover{background:var(--accent-soft)}
       td{padding:.625rem .75rem;vertical-align:top}
+      @media(max-width:1100px){th,td{padding:.625rem .375rem}table{font-size:.8125rem}.rank{font-size:.875rem}}
       .tnum{font-variant-numeric:tabular-nums}
       .rank{font-family:var(--serif);font-size:1rem;font-weight:700}
       .rank.top{color:var(--accent)}
@@ -103,8 +104,8 @@
       .modal .meta{font-size:.8125rem;color:var(--dim);margin-top:.25rem}
       .closebtn{position:absolute;top:.75rem;right:.75rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);width:2.25rem;height:2.25rem;font-size:1rem;line-height:1}
       .modalwrap{position:relative}
-      .htable{width:max-content;min-width:100%;border-collapse:collapse;font-size:.8125rem;margin-top:.75rem}
-      .htable th,.htable td{padding:.375rem .5rem;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+      .htable{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.8125rem;margin-top:.75rem}
+      .htable th,.htable td{padding:.375rem .5rem;border-bottom:1px solid var(--border);text-align:right}
       .htable th:first-child,.htable td:first-child{text-align:left}
       .hscroll{overflow-x:auto}
       .note{font-size:.75rem;color:var(--dim);line-height:1.6;margin-top:.75rem}
@@ -297,7 +298,7 @@
         tbody += '<tr data-name="'+esc(r.n)+'">'
           + '<td><span class="rank'+(i<3?' top':'')+'">'+(i+1)+'</span>'+daNote+'</td>'
           + '<td><span class="sname">'+esc(r.n)+'</span>'+(sub?'<span class="ssub">'+sub+'</span>':'')+(r.src?'<a class="srclink" data-src href="'+esc(r.src)+'" target="_blank" rel="noreferrer">官网数据来源 ↗</a>':'')+'</td>'
-          + '<td style="white-space:nowrap">'+esc(SECTOR_LABEL[r.sec]||r.sec)+'</td>'
+          + '<td>'+esc(SECTOR_LABEL[r.sec]||r.sec)+'</td>'
           + midCells(r)
           + '<td class="num">'+(r.c95!=null&&r.c95>0? '<span class="c95badge">'+r.c95+'</span>': num(r.c95))+'</td>'
           + '<td class="num">'+pct(r.p99)+'</td>'
@@ -310,7 +311,7 @@
       tbody += '</tbody>';
       var tableHtml = '<div class="scroll-hint" aria-hidden="true">← 左右滑动查看更多列 →</div>'
         + '<div class="topscroll" aria-hidden="true"><div class="topscroll-inner"></div></div>'
-        + '<div class="tablewrap"><table>'+thead+tbody+'</table></div>';
+        + '<div class="tablewrap"><table><colgroup><col style="width:6%"><col style="width:15%"><col style="width:6%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:9%"><col style="width:6%"></colgroup>'+thead+tbody+'</table></div>';
 
       var cards = '<ul class="cards">';
       rows.forEach(function(r, i){
@@ -381,7 +382,7 @@
       years.forEach(function(y){
         var r = rowsFor(y).filter(function(x){return x.n===name;})[0];
         if(!r){ rowsHtml += '<tr><td>'+y+'</td><td colspan="13" style="text-align:left;color:var(--dim)">未收录</td></tr>'; return; }
-        rowsHtml += '<tr><td>'+y+'</td><td>'+(r.rk==null?'—':r.rk)+'</td><td>'+pct(r.sr)+'</td><td>'+med(r.med)+'</td><td>'+num(r.da)+'</td><td>'+num(r.das)+'</td><td>'+num(r.ex)+'</td><td>'+num(r.c95)+'</td><td>'+pct(r.p99)+'</td><td>'+pct(r.p95)+'</td><td>'+pct(r.p90)+'</td><td>'+med(r.top)+'</td><td>'+num(r.all)+'</td><td>'+(r.src?'<a href="'+esc(r.src)+'" target="_blank" rel="noreferrer" style="color:var(--accent);white-space:nowrap">官网简报 ↗</a>':'—')+'</td></tr>';
+        rowsHtml += '<tr><td>'+y+'</td><td>'+(r.rk==null?'—':r.rk)+'</td><td>'+pct(r.sr)+'</td><td>'+med(r.med)+'</td><td>'+num(r.da)+'</td><td>'+num(r.das)+'</td><td>'+num(r.ex)+'</td><td>'+num(r.c95)+'</td><td>'+pct(r.p99)+'</td><td>'+pct(r.p95)+'</td><td>'+pct(r.p90)+'</td><td>'+med(r.top)+'</td><td>'+num(r.all)+'</td><td>'+(r.src?'<a href="'+esc(r.src)+'" target="_blank" rel="noreferrer" style="color:var(--accent)">官网简报 ↗</a>':'—')+'</td></tr>';
       });
       // success-rate trend chart
       var pts = [];
@@ -406,7 +407,7 @@
         + '<h2>'+esc(name)+'</h2>'
         + '<p class="meta">'+esc(SECTOR_LABEL[cur.sec]||cur.sec)+(cur.sub? ' · '+esc(cur.sub):'')+(cur.pc? ' NSW '+esc(cur.pc):'')+'</p>'
         + chart
-        + '<div class="hscroll"><table class="htable"><thead><tr><th>年份</th><th>排名</th><th>成功率</th><th>ATAR 中位数</th><th>DA 数</th><th>DA 学生数</th><th>考试科次</th><th>99.95 人数</th><th>99+ 比例</th><th>95+ 比例</th><th>90+ 比例</th><th>最高 ATAR</th><th>All-Round 人数</th><th>官网来源</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
+        + '<div class="hscroll"><table class="htable"><colgroup><col style="width:6%"><col style="width:5%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:8%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:7%"><col style="width:8%"><col style="width:7%"><col style="width:6%"></colgroup><thead><tr><th>年份</th><th>排名</th><th>成功率</th><th>ATAR 中位数</th><th>DA 数</th><th>DA 学生数</th><th>考试科次</th><th>99.95 人数</th><th>99+ 比例</th><th>95+ 比例</th><th>90+ 比例</th><th>最高 ATAR</th><th>All-Round 人数</th><th>官网来源</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
         + '<p class="note">「—」表示该校该年未公开此项数据。ATAR 各项比例与 ATAR 中位数为学校自行公布的统计（经 Better Education 汇总），并非所有学校都会公开；99.95 人数来自公开汇编名单。「DA 学生数」是该校当年登上 Distinguished Achievers 名单的学生人数（一名学生有多门 Band 6 也只算一人），与按成绩科次计的「DA 数」不同；「All-Round 人数」是 10 个以上单元取得 Band 6/E4、登上 All-Round Achievers 名单的学生人数；「最高 ATAR」是该校当年学生的最高 ATAR。这三项与「官网来源」一列均来自学校官网公布的成绩简报（如 Academic Highlights），有链接的年份即以该校官网文件为准。成功率 / DA 数为 NSW HSC 口径。</p>'
         + '</div></div>';
       document.getElementById('modal-close').addEventListener('click', closeDetail);
